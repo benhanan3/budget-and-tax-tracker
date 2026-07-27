@@ -1,0 +1,395 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* Ultra-Refined Minimalist Fintech Aesthetic (Linear/Vercel inspired, Anti-AI tropes) */
+
+:root {
+  /* Light Mode Base */
+  --bg-color: #ffffff;
+  --bg-subtle: #f9fafb;
+  --panel-bg: #ffffff;
+  
+  --text-primary: #111827;
+  --text-secondary: #4b5563;
+  --text-tertiary: #9ca3af;
+  
+  --border-color: #e5e7eb;
+  --border-focus: #111827;
+  
+  --accent-color: #111827;
+  --accent-hover: #374151;
+  
+  --danger: #ef4444;
+  --success: #10b981;
+  
+  --font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --radius: 6px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-color: #000000;
+    --bg-subtle: #0a0a0a;
+    --panel-bg: #111111;
+    
+    --text-primary: #ffffff;
+    --text-secondary: #a1a1aa;
+    --text-tertiary: #52525b;
+    
+    --border-color: #27272a;
+    --border-focus: #ffffff;
+    
+    --accent-color: #ffffff;
+    --accent-hover: #e4e4e7;
+    
+    --danger: #f87171;
+    --success: #34d399;
+  }
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Typography Hierarchy */
+h1, h2, h3, h4 {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+h1 {
+  font-size: 1.35rem;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.5rem;
+}
+
+h2 {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 0.5rem;
+}
+
+h3 {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.text-muted {
+  color: var(--text-secondary);
+}
+.text-danger {
+  color: var(--text-secondary); /* Keep it subtle per fintech design, instead of pure red */
+}
+.text-small {
+  font-size: 0.75rem;
+}
+
+/* Layout */
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 2rem 2rem 5rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+/* Panels */
+.panel {
+  background-color: var(--panel-bg);
+  border: 1px solid var(--border-color);
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  /* Absolute minimal structural shadow, no blur */
+  box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+}
+
+.grid-auto {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+}
+
+.grid-cols-2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+@media (min-width: 1024px) {
+  .grid-cols-2 {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.input-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.5rem;
+}
+
+/* Forms & Inputs */
+label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin-bottom: 0.35rem;
+}
+
+.input-help {
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+/* Hide Spinners */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+input[type="number"],
+input[type="text"] {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  font-family: var(--font-family);
+  font-size: 0.9rem;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  border-radius: var(--radius);
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+input:focus {
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 1px var(--border-focus);
+}
+
+.input-prefix-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.input-prefix {
+  position: absolute;
+  left: 0.75rem;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  pointer-events: none;
+}
+.input-suffix {
+  position: absolute;
+  right: 0.75rem;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  pointer-events: none;
+}
+.input-prefix-wrapper input.has-prefix { padding-left: 1.5rem; }
+.input-prefix-wrapper input.has-suffix { padding-right: 1.5rem; }
+
+/* Expense Row Drag & Drop */
+.expense-row {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  background: var(--bg-subtle);
+  padding: 0.5rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--border-color);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.expense-row.dragging {
+  opacity: 0.5;
+  background-color: var(--bg-subtle);
+}
+
+/* Minimalist Clean Expense Rows */
+.clean-expense-row {
+  display: flex;
+  align-items: center;
+  padding: 0.4rem 0.5rem;
+  margin-bottom: 0.25rem;
+  border-radius: var(--radius);
+  transition: background-color 0.15s ease;
+  border-bottom: 1px solid var(--border-color);
+}
+.clean-expense-row:hover {
+  background-color: var(--bg-subtle);
+}
+.clean-expense-row.dragging {
+  opacity: 0.5;
+  background-color: var(--bg-subtle);
+}
+.clean-input {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  width: 100%;
+  padding: 0.2rem 0.4rem;
+  transition: background-color 0.15s ease, box-shadow 0.15s ease;
+  border-radius: 4px;
+}
+.clean-input:focus {
+  outline: none;
+  background-color: var(--bg-color);
+  box-shadow: 0 0 0 1px var(--border-color);
+}
+.clean-input::placeholder {
+  color: var(--text-tertiary);
+}
+
+.drag-handle {
+  color: var(--text-tertiary);
+  cursor: grab;
+  padding: 0 0.5rem;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+.drag-handle:active {
+  cursor: grabbing;
+}
+
+/* Dropdown Menu */
+.dropdown-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 4px);
+  background: var(--panel-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+  z-index: 10;
+  min-width: 140px;
+  overflow: hidden;
+  animation: fadeIn 0.1s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Buttons */
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.5rem 1rem;
+  font-family: var(--font-family);
+  font-weight: 500;
+  font-size: 0.85rem;
+  color: var(--text-primary);
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  cursor: pointer;
+  border-radius: var(--radius);
+  transition: background-color 0.15s ease;
+}
+
+button:hover {
+  background-color: var(--border-color);
+}
+
+button.primary {
+  background-color: var(--accent-color);
+  color: var(--bg-color);
+  border-color: var(--accent-color);
+}
+button.primary:hover {
+  background-color: var(--accent-hover);
+}
+
+button.icon-btn {
+  padding: 0.4rem;
+  color: var(--text-secondary);
+  background: transparent;
+  border: 1px solid transparent;
+}
+button.icon-btn:hover {
+  color: var(--text-primary);
+  background-color: var(--bg-subtle);
+  border-color: var(--border-color);
+}
+
+/* Data Display Rows */
+.data-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 0.4rem 0;
+  font-size: 0.9rem;
+}
+
+.data-row .data-label {
+  color: var(--text-secondary);
+}
+.data-row .data-label strong {
+  color: var(--text-primary);
+  font-weight: 500;
+}
+.data-row .data-value {
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+}
+
+.data-row.highlight {
+  margin-top: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border-color);
+}
+.data-row.highlight .data-label {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+.data-row.highlight .data-value {
+  font-weight: 600;
+}
+
+.badge {
+  font-size: 0.7rem;
+  padding: 0.1rem 0.3rem;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  margin-left: 0.5rem;
+  color: var(--text-tertiary);
+}
+
+/* Chart */
+.chart-container {
+  margin-top: 2rem;
+  width: 100%;
+  height: 180px;
+}
